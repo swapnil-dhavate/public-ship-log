@@ -65,5 +65,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+      # GitHub Pages sometimes fails with "Fetching artifact metadata failed" /
+      # "Deployment failed, try again later". Retry once after a pause instead of
+      # failing the whole run (seen ~1 in 12 runs in Dec 2026).
+      - id: deploy1
+        if: steps.commit.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 60
+      - if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
