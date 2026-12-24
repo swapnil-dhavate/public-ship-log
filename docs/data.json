@@ -2,18 +2,18 @@
  "title": "Swapnil's Ship Log",
  "subtitle": "Every day I work on my side projects shows up here. Streak counted in IST.",
  "links": [],
- "generated": "2026-12-24T15:09:36+05:30",
+ "generated": "2026-12-25T02:14:39+05:30",
  "stats": {
   "current": 1,
   "longest": 1,
   "total_days": 3,
-  "logged_today": true,
-  "at_risk": false,
+  "logged_today": false,
+  "at_risk": true,
   "last_logged": "2026-12-24",
   "total_entries": 4,
   "total_hours": 0,
   "total_commits": 4,
-  "today": "2026-12-24"
+  "today": "2026-12-25"
  },
  "days": {
   "2026-10-04": {
